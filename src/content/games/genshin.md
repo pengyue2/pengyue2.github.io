@@ -2,7 +2,7 @@
 title: "Genshin Impact"
 subtitle: "Depth from elemental reactions"
 cover: ./images/gi_element.jpeg
-order: 5
+order: 6
 ---
 
 ## Design Focus

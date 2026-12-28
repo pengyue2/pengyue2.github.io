@@ -2,7 +2,7 @@
 title: "Batman: Arkham Series"
 subtitle: "Forgiving stealth and recovery"
 cover: ./images/bak_stealth_xray.jpeg
-order: 2
+order: 3
 ---
 
 ## Design Focus

@@ -1,9 +1,9 @@
 {
   "title": "Pengyue Sun",
   "description": "Academic portfolio of Pengyue Sun, astronomer.",
-  "background": "sim",
+  "background": "photo",
   "indexBackSide": false,
   "backTitle": "Side B",
   "backTagline": "Games, taken apart by an astronomer.",
-  "reviewTools": true
+  "reviewTools": false
 }

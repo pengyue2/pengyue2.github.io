@@ -2,7 +2,7 @@
 title: "Varsapura"
 subtitle: "Speculative combat design notes"
 cover: ./images/v_color.jpeg
-order: 4
+order: 5
 ---
 
 ## Context

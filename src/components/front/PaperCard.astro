@@ -9,6 +9,7 @@ const { data: p } = Astro.props.entry;
     <div class="pages" tabindex="0" role="region" aria-label={`Scrollable preview: ${p.title}`}><p class="status">Loading preview…</p></div>
     <button class="expand">Open full screen</button>
   </div>
+  <span class="kind"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h8v1h1v1h1v12H3zM5 5h6v1H5zM5 8h6v1H5zM5 11h4v1H5z"/></svg>Paper</span>
   <h2>{p.title}</h2>
   <p>{p.authors}<br />{p.venue}, {p.date.getUTCFullYear()} {p.placeholder && <span class="sample">Sample</span>}</p>
   <p class="links"><a href={p.pdf}>PDF</a>{p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>

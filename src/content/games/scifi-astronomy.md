@@ -3,7 +3,7 @@ placeholder: true
 title: "Bad Astronomy in Sci-Fi Games"
 subtitle: "A light-hearted fact check"
 cover: ./images/scifi_cover.svg
-order: 3
+order: 4
 ---
 
 Placeholder article for the astronomical inaccuracies feature. Each entry can follow the same three-part pattern.

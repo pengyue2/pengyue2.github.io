@@ -14,3 +14,8 @@
 .sim-bar output { min-width: 4.5em; }
 .sim-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0 12px 12px; font: 15px var(--pixel); }
 .sim-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--c); }
+.sim.galaxy canvas { aspect-ratio: 2; touch-action: auto; cursor: default; }
+.sim-bar input[type='checkbox'] { width: 22px; height: 22px; margin: 0; }
+.sim-bar .pbtn { color: var(--ink); } .sim-bar .pbtn[aria-pressed='true'] { background: #ffe08a; }
+.article pre { overflow-x: auto; padding: 14px 16px; font-size: 14px; line-height: 1.5; border: 2px solid var(--ink); }
+.article code { overflow-wrap: anywhere; } .article pre code { overflow-wrap: normal; }

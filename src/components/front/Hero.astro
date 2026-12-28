@@ -17,6 +17,7 @@ const tiltOf = (a: any) => tilts[affiliations.indexOf(a) % tilts.length];
     </ul>
   ))}
   <DialogBox class="intro">
+    <img class="scene" src="/sprites/observatory.png" width="216" height="216" alt="" />
     <h1>{profile.greeting}</h1>
     {profile.bio.map((p) => <p>{p}</p>)}
     <dl>{profile.contact.map((c) => <div><dt>{c.label}</dt><dd><a href={c.url}>{c.text}</a></dd></div>)}</dl>
@@ -30,6 +31,9 @@ const tiltOf = (a: any) => tilts[affiliations.indexOf(a) % tilts.length];
   .s0 { grid-area: l; margin-right: -18px; } .s1 { grid-area: r; margin-left: -18px; }
   .gap { height: 150px; }
   .hero :global(.intro) { grid-area: box; padding: clamp(8px, 2.4vw, 28px) clamp(8px, 3vw, 40px); position: relative; min-height: 340px; }
+  .scene { float: right; width: 216px; height: 216px; margin: 0 0 12px 28px; image-rendering: pixelated; border: 4px solid var(--ink); box-shadow: 0 0 0 4px #c9ced8, 0 0 0 7px var(--ink); }
+  @media (max-width: 1080px) { .scene { width: 144px; height: 144px; margin-left: 20px; } }
+  @media (max-width: 560px) { .scene { float: none; display: block; width: 100%; height: 144px; object-fit: cover; object-position: 50% 42%; margin: 4px 0 20px; } }
   h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 14px; }
   p { margin: 0 0 10px; max-width: 64ch; }
   dl { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 16px 0; }

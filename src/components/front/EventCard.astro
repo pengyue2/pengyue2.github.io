@@ -9,6 +9,7 @@ const { data: e } = Astro.props.entry;
     <img src={e.photos[0].src} alt={e.photos[0].alt} loading="lazy" />
     <span class="count">{e.photos.length} photos</span>
   </button>
+  <span class="kind"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 4h4V2h6v2h4v10H1zM6 6h4v1h1v4h-1v1H6v-1H5V7h1z"/></svg>Event</span>
   <h2>{e.title}</h2>
   <p>{[e.place, e.date.getUTCFullYear()].filter(Boolean).join(', ')} {e.placeholder && <span class="sample">Sample</span>}</p>
 </DialogBox>

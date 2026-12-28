@@ -11,7 +11,7 @@ import { site } from '../lib/data';
 <Base title={site.title} description={site.description} bodyClass="front">
   <Background />
   <main><Hero /><CardGrid /></main>
-  <footer><p>To be continued...</p></footer>
+  <footer><p aria-label="To be continued...">To be continued<span>.</span><span>.</span><span>.</span></p></footer>
   <D20 />
   <Lightbox />
   <PdfViewer />
@@ -19,5 +19,7 @@ import { site } from '../lib/data';
 <style is:global>
   .front { position: relative; padding: clamp(70px, 11vw, 150px) clamp(12px, 3vw, 32px) 0; min-height: 100vh; }
   .front footer { padding: 70px 0 clamp(170px, 20vw, 280px); text-align: center; }
+  .front footer span { animation: dots 2.4s steps(1) infinite; } .front footer span:nth-child(2) { animation-delay: .4s; } .front footer span:nth-child(3) { animation-delay: .8s; }
+  @keyframes dots { 75% { opacity: 0; } }
   .front footer p { margin: 0; font: 600 clamp(32px, 5vw, 52px)/1.2 var(--pixel); color: #000; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 2px 2px #fff, -2px -2px #fff, 2px -2px #fff, -2px 2px #fff; }
 </style>

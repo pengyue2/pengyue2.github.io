@@ -1,8 +1,10 @@
 // Turns <div data-sim="..."> placeholders inside articles into running simulations.
 //   <div data-sim="live"  data-map="maze-01"></div>           playable, logic in engine.ts
+//   <div data-sim="galaxy"></div>                         layer-by-layer galaxy render
 //   <div data-sim="trace" data-src="/traces/demo.json"></div> replays a Python recording
 import { World, type MapDef, type Params, type State, type Vec } from './engine';
 import { COLORS, draw } from './draw';
+import { createGalaxy, type Options } from './galaxy';
 
 const maps = import.meta.glob<MapDef>('./maps/*.json', { eager: true, import: 'default' });
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,8 +85,30 @@ function trace(el: HTMLElement) {
   return () => { dead = true; stop(); };
 }
 
+function galaxy(el: HTMLElement) {
+  el.className = 'sim galaxy'; el.replaceChildren();
+  const canvas = document.createElement('canvas'), bar = document.createElement('div'); bar.className = 'sim-bar';
+  canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Computed picture of the Milky Way. The controls below switch its layers on and off.');
+  el.append(canvas, bar);
+  const o: Options = { model: 'photo', band: true, core: true, dust: true, stars: true, redden: true, amount: 1, thick: 1 };
+  let paint: ((o: Options) => void) | undefined, id = 0;
+  const redraw = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => { paint ??= createGalaxy(canvas); paint(o); }); };
+  const views = (['photo', 'sim'] as const).map((m) => { const b = button(m === 'photo' ? 'From inside' : 'From outside', () => { o.model = m; views.forEach((v) => v.setAttribute('aria-pressed', String(v === b))); redraw(); }); b.setAttribute('aria-pressed', String(m === o.model)); return b; });
+  bar.append(...views);
+  for (const [k, name] of [['band', 'Disc'], ['core', 'Bulge'], ['dust', 'Dust'], ['redden', 'Dust reddens light'], ['stars', 'Stars']] as const) {
+    const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = o[k]; i.onchange = () => { o[k] = i.checked; redraw(); }; l.append(i, name); bar.append(l);
+  }
+  for (const [k, name, lo, hi] of [['amount', 'Dust amount', 0, 3], ['thick', 'Disc thickness', 0.4, 2.5]] as const) {
+    const l = document.createElement('label'), i = document.createElement('input'), out = document.createElement('output');
+    Object.assign(i, { type: 'range', min: lo, max: hi, step: 0.1 }); i.value = '1'; out.textContent = '1×';
+    i.oninput = () => { o[k] = +i.value; out.textContent = i.value + '×'; redraw(); }; l.append(name, i, out); bar.append(l);
+  }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); redraw(); } }); io.observe(el);
+  return () => { io.disconnect(); cancelAnimationFrame(id); };
+}
+
 /** Start every simulation under root. Returns one function that stops them all. */
 export function mountSims(root: ParentNode) {
-  const stops = [...root.querySelectorAll<HTMLElement>('[data-sim]')].map((el) => (el.dataset.sim === 'trace' ? trace(el) : live(el)));
+  const stops = [...root.querySelectorAll<HTMLElement>('[data-sim]')].map((el) => ({ trace, galaxy }[el.dataset.sim!] ?? live)(el));
   return () => stops.forEach((s) => s());
 }

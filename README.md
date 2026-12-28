@@ -53,6 +53,7 @@ Put one of these on its own line in a game article:
 ```
 
 - `live` is playable. Maps are text grids in `src/sims/maps/`; guard logic is in `src/sims/engine.ts`.
+- `galaxy` (`<div data-sim="galaxy"></div>`) is the layered Milky Way, in `src/sims/galaxy.ts`.
 - `trace` replays a recording from Python. Edit and run `python tools/stealth_prototype.py`.
 
 ## Backgrounds
@@ -63,11 +64,13 @@ Put one of these on its own line in a game article:
 python tools/split_background.py photo.jpg mygalaxy --angle -33 --center 0.5
 ```
 
-`"reviewTools": false` in `site.json` removes the background test buttons.
+`"reviewTools": true` in `site.json` shows buttons for comparing the two backgrounds.
 
 ## Restyling
 
 Colours and fonts are at the top of `src/styles/global.css`. Every box shares `src/styles/frame.svg` (plus gold and silver versions).
+
+The die and the observatory scene come from `tools/make_sprites.py`, and the music loop from `tools/make_music.py`.
 
 ## Going live
 
