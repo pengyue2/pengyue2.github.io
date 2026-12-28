@@ -1,4 +1,15 @@
-# Metal Gear Solid V: The Phantom Pain
+---
+title: "Metal Gear Solid V"
+subtitle: "Stealth and combat as one system"
+cover: ./images/mgsv_slow_motion.jpeg
+order: 1
+---
+
+## Try it: how a guard notices you
+
+<div data-sim="live" data-map="maze-01"></div>
+
+*Prototype simulation, not data from the game. Suspicion builds up like light on a detector: the closer you are, the faster it accumulates, falling off with distance squared.*
 
 ## Design Focus
 Systemic integration of stealth and combat in an open-ended sandbox.
@@ -6,7 +17,6 @@ Systemic integration of stealth and combat in an open-ended sandbox.
 MGSV treats stealth and combat not as mutually exclusive modes,
 but as two ends of a continuous spectrum shaped by player choice and systemic feedback.
 
----
 
 ## Core Mechanics
 
@@ -14,7 +24,7 @@ MGSV places strong emphasis on mission preparation.
 Before deployment, players select companions, equipment, insertion methods, and loadouts,
 establishing intent and constraints before gameplay begins.
 
-<img src="images/mgsv_preparation.jpeg" width="600">
+![Mission preparation interface before deployment.](./images/mgsv_preparation.jpeg)
 
 *Mission preparation interface before deployment.*
 
@@ -30,13 +40,12 @@ enemy interrogation, and support from the intelligence team.
 Critical details are also embedded subtly in mission descriptions and environmental storytelling,
 reinforcing uncertainty as a core part of the experience.
 
-<img src="images/mgsv_binocular.jpeg" width="600">
+![Reconnaissance through binocular scouting.](./images/mgsv_binocular.jpeg)
 
 *Reconnaissance through binocular scouting.*
 
 This design frames each mission as an information problem as much as a combat encounter.
 
----
 
 ## Design Strengths
 
@@ -59,7 +68,7 @@ or expanded night-vision equipment following repeated night missions.[^1]
 
 [^1]: Detailed mechanics are documented on the MGSV Wiki: https://metalgear.fandom.com/wiki/Revenge_System_(enemy_preparedness)
 
-<img src="images/mgsv_enemy_helmet.jpg" width="600">
+![Enemy equipment adapts in response to repeated headshots.](./images/mgsv_enemy_helmet.jpg)
 
 *Enemy equipment adapts in response to repeated headshots.*  
 ([Image source](https://steamcommunity.com/sharedfiles/filedetails/?id=1285241667))
@@ -72,14 +81,13 @@ MGSV further incentivizes non-lethal play through the Fulton recovery system.
 Captured enemies and resources directly contribute to base development,
 unlocking higher-tier equipment and support options.
 
-<img src="images/mgsv_rd.jpeg" width="600">
+![Recovered personnel can be reassigned to different base departments.](./images/mgsv_rd.jpeg)
 
 *Recovered personnel can be reassigned to different base departments.*
 
 This creates a feedback loop where tactical restraint is mechanically rewarded,
 linking moment-to-moment decisions with long-term progression.
 
----
 
 ## Stealth–Combat Transition Design
 
@@ -95,11 +103,10 @@ Players may choose to:
 This design preserves tension while avoiding frustration,
 encouraging improvisation rather than strict optimization.
 
-<img src="images/mgsv_slow_motion.jpeg" width="600">
+![Reflex Mode briefly slows time when the player is spotted.](./images/mgsv_slow_motion.jpeg)
 
 *Reflex Mode briefly slows time when the player is spotted.*
 
----
 
 ## Design Insights
 
@@ -114,7 +121,6 @@ clear feedback, and long-term systemic consequences.
 These principles are especially valuable in open-world contexts,
 where player behavior is unpredictable and design robustness is essential.
 
----
 
 ## Design Extension: What I Would Explore Further
 

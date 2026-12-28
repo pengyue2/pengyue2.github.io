@@ -1,0 +1,15 @@
+---
+import DialogBox from '../shared/DialogBox.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'publications'> }
+const { data: p } = Astro.props.entry;
+---
+<DialogBox as="article" class="card">
+  <div class="media pdf" data-pdf={p.pdf} data-title={p.title}>
+    <div class="pages" tabindex="0" role="region" aria-label={`Scrollable preview: ${p.title}`}><p class="status">Loading preview…</p></div>
+    <button class="expand">Open full screen</button>
+  </div>
+  <h2>{p.title}</h2>
+  <p>{p.authors}<br />{p.venue}, {p.date.getUTCFullYear()} {p.placeholder && <span class="sample">Sample</span>}</p>
+  <p class="links"><a href={p.pdf}>PDF</a>{p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+</DialogBox>

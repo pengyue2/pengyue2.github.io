@@ -1,0 +1,18 @@
+{
+  "placeholder": true,
+  "greeting": "Hello, I'm Pengyue Sun, welcome to my corner of the galaxy!",
+  "bio": [
+    "I'm an astronomer. This sentence is a placeholder for what I study and why it matters.",
+    "This second line is a placeholder for my current position, methods and main results."
+  ],
+  "contact": [
+    { "label": "Email", "text": "name@example.com", "url": "mailto:name@example.com" },
+    { "label": "Phone", "text": "+44 7700 900123", "url": "tel:+447700900123" }
+  ],
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
+    { "label": "ORCID", "url": "https://orcid.org/" },
+    { "label": "NASA ADS", "url": "https://ui.adsabs.harvard.edu/" },
+    { "label": "GitHub", "url": "https://github.com/pengyue2" }
+  ]
+}

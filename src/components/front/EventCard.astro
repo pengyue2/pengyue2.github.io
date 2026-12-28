@@ -1,0 +1,14 @@
+---
+import DialogBox from '../shared/DialogBox.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'events'> }
+const { data: e } = Astro.props.entry;
+---
+<DialogBox as="article" class="card">
+  <button class="media" data-gallery={JSON.stringify(e.photos)} data-title={e.title} aria-label={`Open ${e.photos.length} photos: ${e.title}`}>
+    <img src={e.photos[0].src} alt={e.photos[0].alt} loading="lazy" />
+    <span class="count">{e.photos.length} photos</span>
+  </button>
+  <h2>{e.title}</h2>
+  <p>{[e.place, e.date.getUTCFullYear()].filter(Boolean).join(', ')} {e.placeholder && <span class="sample">Sample</span>}</p>
+</DialogBox>

@@ -1,0 +1,21 @@
+---
+import DialogBox from '../shared/DialogBox.astro';
+import type { affiliations } from '../../lib/data';
+interface Props { item: (typeof affiliations)[number]; tilt: number }
+const { item, tilt } = Astro.props;
+---
+<DialogBox as={item.url ? 'a' : 'div'} href={item.url} variant={item.status === 'current' ? 'gold' : 'silver'} class="magnet" style={`--tilt:${tilt}deg`}>
+  {item.logo ? <img src={item.logo} alt="" /> : <span class="badge" aria-hidden="true">{item.short}</span>}
+  <strong>{item.name}</strong>
+  <span class="role">{item.role}</span>
+  <span class="years">{item.years}</span>
+</DialogBox>
+<style is:global>
+  .magnet { border-width: 12px !important; display: grid; justify-items: center; text-align: center; gap: 1px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.3; rotate: var(--tilt); filter: drop-shadow(4px 5px 0 rgb(0 0 0 / .45)); transition: rotate .15s steps(3), translate .15s steps(3); }
+  a.magnet:hover { rotate: 0deg; translate: 0 -3px; }
+  .magnet img { height: 44px; object-fit: contain; }
+  .magnet .badge { font: 600 26px/44px var(--pixel); width: 52px; background: #e7ebf3; margin-bottom: 4px; }
+  .magnet.gold .badge { background: #ffefbf; }
+  .magnet strong { font: 600 16px/1.15 var(--pixel); }
+  .magnet .role, .magnet .years { color: var(--muted); }
+</style>

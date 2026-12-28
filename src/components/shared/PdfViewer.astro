@@ -1,0 +1,60 @@
+<dialog class="overlay" id="pdfviewer" aria-label="PDF viewer">
+  <div class="pv">
+    <div class="bar">
+      <span class="t"></span>
+      <button class="pbtn out" aria-label="Zoom out">−</button><button class="pbtn in" aria-label="Zoom in">+</button>
+      <a class="pbtn dl" download>Download</a><button class="pbtn x" aria-label="Close">✕</button>
+    </div>
+    <div class="full" tabindex="0" role="region" aria-label="Document pages"></div>
+  </div>
+</dialog>
+<style>
+  .pv { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; color: #fff; font: 20px var(--pixel); }
+  .t { flex: 1 1 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .full { overflow: auto; padding: 0 14px 24px; color: #fff; }
+  .full :global(canvas) { display: block; width: var(--w); margin: 0 auto 14px; background: #fff; }
+</style>
+<script>
+  import { closable } from '../../scripts/overlay';
+  import { renderPdf } from '../../scripts/pdf';
+
+  // Card previews: load only when the card comes near the screen.
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target as HTMLElement;
+    renderPdf(el.querySelector<HTMLElement>('.pages')!, el.dataset.pdf!);
+  }), { rootMargin: '300px' });
+
+  const d = document.querySelector<HTMLDialogElement>('#pdfviewer')!;
+  const box = d.querySelector<HTMLElement>('.full')!;
+  let url = '', w = 0, run = 0, stop: (() => void) | undefined;
+  const draw = async () => {
+    const mine = ++run; stop?.();
+    const at = box.scrollTop / (box.scrollHeight || 1);
+    box.style.setProperty('--w', `${w}px`);
+    const s = await renderPdf(box, url, w);
+    if (mine !== run) return s();
+    stop = s; box.scrollTop = at * box.scrollHeight;
+  };
+  const open = (el: HTMLElement) => {
+    url = el.dataset.pdf!; d.querySelector('.t')!.textContent = el.dataset.title!;
+    d.querySelector<HTMLAnchorElement>('.dl')!.href = url;
+    box.textContent = 'Loading…'; d.showModal();
+    w = Math.min(920, box.clientWidth - 28); draw();
+  };
+  const zoom = (f: number) => { w = Math.round(Math.max(280, Math.min(2000, w * f))); draw(); };
+  d.querySelector('.in')!.addEventListener('click', () => zoom(1.25));
+  d.querySelector('.out')!.addEventListener('click', () => zoom(0.8));
+  d.addEventListener('close', () => { run++; stop?.(); box.replaceChildren(); });
+  closable(d);
+
+  document.querySelectorAll<HTMLElement>('[data-pdf]').forEach((el) => {
+    io.observe(el);
+    el.querySelector('.expand')!.addEventListener('click', () => open(el));
+    const pages = el.querySelector<HTMLElement>('.pages')!;
+    pages.addEventListener('click', () => open(el));
+    pages.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(el); });
+  });
+</script>

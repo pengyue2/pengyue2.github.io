@@ -1,0 +1,22 @@
+---
+import { music } from '../../lib/data';
+---
+<button class="music" data-tracks={JSON.stringify(music.map((m) => m.src))} aria-pressed="false" aria-label="Background music">
+  <svg viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 2h8v9h-1v1h-3v-1H9V9h1V8h2V5H8v7H7v1H4v-1H3v-2h1V9h2z"/><path class="off" fill="#ff6b6b" d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z"/></svg>
+</button>
+<style>
+  .music { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 3px solid #0d2350; background: #dfeaff; color: #0d2350; }
+  .music[aria-pressed='true'] { background: #ffe08a; } .music[aria-pressed='true'] .off { display: none; }
+</style>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.music')!;
+  const tracks: string[] = JSON.parse(b.dataset.tracks!);
+  let audio: HTMLAudioElement | undefined, i = 0;
+  const set = (on: boolean) => b.setAttribute('aria-pressed', String(on));
+  const play = () => {
+    if (!audio) { audio = new Audio(tracks[0]); audio.volume = 0.35; audio.addEventListener('ended', () => { i = (i + 1) % tracks.length; audio!.src = tracks[i]; play(); }); }
+    audio.play().then(() => set(true), () => set(false));
+  };
+  b.addEventListener('click', () => { if (audio && !audio.paused) { audio.pause(); set(false); } else play(); });
+  if (!tracks.length) b.hidden = true;
+</script>

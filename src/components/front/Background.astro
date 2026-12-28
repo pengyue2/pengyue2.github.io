@@ -1,0 +1,35 @@
+---
+import { site } from '../../lib/data';
+const options = ['sim', 'photo'];
+---
+<div class="sky" aria-hidden="true" data-bg={site.background}>
+  <img class="top" src={`/backgrounds/${site.background}-top.webp`} alt="" />
+  <img class="bottom" src={`/backgrounds/${site.background}-bottom.webp`} alt="" />
+</div>
+{site.reviewTools && (
+  <div class="review">
+    <span>Background test:</span>
+    {options.map((o) => (
+      <button data-top={`/backgrounds/${o}-top.webp`} data-bottom={`/backgrounds/${o}-bottom.webp`} aria-pressed={o === site.background ? 'true' : 'false'}>
+        {o === 'sim' ? 'Simulated' : 'Photographic'}
+      </button>
+    ))}
+  </div>
+)}
+<style>
+  .sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #000 url(/backgrounds/stars.png); image-rendering: pixelated; }
+  .sky img { position: absolute; left: 50%; translate: -50% 0; width: max(100%, 1100px); max-width: none; image-rendering: auto; }
+  .top { top: 0; mask: linear-gradient(#000 60%, transparent); }
+  .bottom { bottom: 0; mask: linear-gradient(transparent, #000 40%); }
+  .review { position: absolute; top: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #fff; font: 14px var(--pixel); }
+  .review button { min-height: 32px; border: 2px solid #fff; background: #000; color: #fff; padding: 0 8px; font: inherit; }
+  .review [aria-pressed='true'] { background: #fff; color: #000; }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.review button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    document.querySelector<HTMLImageElement>('.sky .top')!.src = b.dataset.top!;
+    document.querySelector<HTMLImageElement>('.sky .bottom')!.src = b.dataset.bottom!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>

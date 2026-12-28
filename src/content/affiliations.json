@@ -1,0 +1,6 @@
+[
+  { "placeholder": true, "name": "Current University", "short": "CU", "role": "PhD researcher", "years": "2023 – now", "status": "current", "url": "https://example.com/" },
+  { "placeholder": true, "name": "Past University A", "short": "PA", "role": "MSc", "years": "2021 – 2023", "status": "past", "url": "https://example.com/" },
+  { "placeholder": true, "name": "Past University B", "short": "PB", "role": "BSc", "years": "2017 – 2021", "status": "past", "url": "https://example.com/" },
+  { "placeholder": true, "name": "Observatory C", "short": "OC", "role": "Visiting student", "years": "2022", "status": "past", "url": "https://example.com/" }
+]

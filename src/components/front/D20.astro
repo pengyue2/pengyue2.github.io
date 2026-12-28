@@ -1,0 +1,46 @@
+---
+// A real link, so it works without JavaScript; the script adds the roll and the wipe.
+const pt = (a: number, r: number) => `${(100 + r * Math.sin((a * Math.PI) / 180)).toFixed(1)},${(100 - r * Math.cos((a * Math.PI) / 180)).toFixed(1)}`;
+const O = [0, 60, 120, 180, 240, 300].map((a) => pt(a, 92));
+const T = [0, 120, 240].map((a) => pt(a, 56));
+const faces: [string[], string][] = [
+  [[O[0], O[1], T[0]], '#fbf3dd'], [[O[1], T[0], T[1]], '#f3e7c8'], [[O[1], O[2], T[1]], '#e6d6b0'],
+  [[O[2], O[3], T[1]], '#d8c69b'], [[O[3], T[1], T[2]], '#e2d2aa'], [[O[3], O[4], T[2]], '#dccba1'],
+  [[O[4], O[5], T[2]], '#eee0bf'], [[O[5], T[2], T[0]], '#faf1da'], [[O[5], O[0], T[0]], '#fffaf0'],
+  [T, '#fff8e6'],
+];
+---
+<a class="d20" href="/back/" aria-label="Roll the d20 to flip to Side B">
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    {faces.map(([p, f]) => <polygon points={p.join(' ')} fill={f} stroke="#b98a1d" stroke-width="3.5" stroke-linejoin="round" />)}
+    <text x="100" y="118" text-anchor="middle">20</text>
+  </svg>
+</a>
+<div class="wipe" aria-hidden="true"></div>
+<style>
+  .d20 { position: absolute; right: clamp(12px, 3vw, 40px); bottom: 24px; width: 104px; height: 104px; filter: drop-shadow(0 6px 0 rgb(0 0 0 / .5)); }
+  svg { width: 100%; height: 100%; display: block; }
+  text { font: 600 46px var(--pixel); fill: #a97a12; }
+  .d20:hover svg, .d20:focus-visible svg { animation: tumble .9s ease-in-out infinite alternate; }
+  .d20.roll svg { animation: roll 1s cubic-bezier(.2, .6, .3, 1) forwards; }
+  @keyframes tumble { from { transform: rotate(-9deg); } to { transform: rotate(14deg) translateY(-5px); } }
+  @keyframes roll { 0% { transform: none; } 45% { transform: translate(-46vw, -150px) rotate(-560deg) scale(1.5); } 100% { transform: translate(calc(-50vw + 90px), -36vh) rotate(-1080deg) scale(2.2); } }
+  .wipe { position: fixed; inset: 0; background: #071130; visibility: hidden; clip-path: circle(0 at 50% 50%); pointer-events: none; }
+  :global(.leaving) .wipe { visibility: visible; clip-path: circle(120% at 50% 50%); transition: clip-path .5s steps(9); }
+</style>
+<script>
+  const a = document.querySelector<HTMLAnchorElement>('.d20')!;
+  const t = a.querySelector('text')!;
+  a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    if (a.classList.contains('roll')) return;
+    a.classList.add('roll');
+    const n = setInterval(() => { t.textContent = String(1 + Math.floor(Math.random() * 20)); }, 70);
+    setTimeout(() => { clearInterval(n); t.textContent = '20'; }, 850);
+    setTimeout(() => document.documentElement.classList.add('leaving'), 1150);
+    setTimeout(() => { location.href = a.href; }, 1700);
+  });
+  // Reset when the visitor returns with the browser's Back button.
+  addEventListener('pageshow', () => { a.classList.remove('roll'); document.documentElement.classList.remove('leaving'); });
+</script>

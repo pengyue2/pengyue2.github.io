@@ -1,0 +1,16 @@
+.article { max-width: 760px; margin: 0 auto; }
+.article h1 { font-size: clamp(30px, 5vw, 44px); }
+.article .sub { color: var(--muted); margin: 6px 0 18px; }
+.article h2 { font-size: 26px; margin: 38px 0 10px; }
+.article h3 { font-size: 21px; margin: 26px 0 8px; }
+.article img { display: block; height: auto; margin: 18px 0 0; border: 2px solid var(--ink); }
+.article p:has(> img) + p > em:first-child, .article [data-sim] + p > em { color: var(--muted); font-size: 15px; }
+.article .footnotes { font-size: 15px; overflow-wrap: anywhere; }
+.sim { margin: 18px 0; border: 3px solid var(--ink); background: #0b1026; color: #fff; }
+.sim canvas { display: block; width: 100%; aspect-ratio: 21 / 13; touch-action: none; cursor: crosshair; }
+.sim-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px; font-size: 15px; }
+.sim-bar label { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.sim-bar input { accent-color: #7fb2ff; width: 130px; height: 32px; }
+.sim-bar output { min-width: 4.5em; }
+.sim-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0 12px 12px; font: 15px var(--pixel); }
+.sim-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--c); }

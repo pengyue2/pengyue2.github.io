@@ -1,0 +1,54 @@
+---
+// Article text sits in <template> tags, so it opens instantly and costs nothing until used.
+import '../../styles/article.css';
+import { render, type CollectionEntry } from 'astro:content';
+interface Props { games: CollectionEntry<'games'>[] }
+const items = await Promise.all(Astro.props.games.map(async (g) => ({ g, Content: (await render(g)).Content })));
+---
+{items.map(({ g, Content }) => (
+  <template data-article={g.id}>
+    <h1>{g.data.title}</h1>
+    <p class="sub">{g.data.subtitle} {g.data.placeholder && <span class="sample">Sample</span>}</p>
+    <Content />
+  </template>
+))}
+<dialog class="overlay" id="reader" aria-label="Article">
+  <div class="wrap" data-dismiss>
+    <div class="sheet frame">
+      <button class="pbtn x" aria-label="Close article">✕</button>
+      <div class="scroll" tabindex="0" role="region" aria-label="Article text"><article class="article"></article></div>
+    </div>
+  </div>
+</dialog>
+<style>
+  .wrap { height: 100%; padding: clamp(6px, 2.5vh, 28px) clamp(6px, 3vw, 48px); display: grid; }
+  .sheet { position: relative; width: min(980px, 100%); margin: 0 auto; min-height: 0; }
+  .scroll { height: 100%; overflow-y: auto; padding: 8px clamp(4px, 3vw, 40px) 40px; }
+  .x { position: absolute; right: 2px; top: 0; z-index: 2; }
+  .article :global(h1) { padding-right: 60px; }
+</style>
+<script>
+  import { closable } from '../../scripts/overlay';
+  import { mountSims } from '../../sims/mount';
+  const d = document.querySelector<HTMLDialogElement>('#reader')!, art = d.querySelector('article')!;
+  let stop: (() => void) | undefined;
+  const show = (id: string) => {
+    const t = document.querySelector<HTMLTemplateElement>(`template[data-article="${CSS.escape(id)}"]`);
+    if (!t || d.open) return;
+    art.replaceChildren(t.content.cloneNode(true));
+    d.showModal(); d.querySelector('.scroll')!.scrollTop = 0;
+    stop = mountSims(art);
+  };
+  // The address ends in #article-name while one is open, so it can be shared and the browser's Back button closes it.
+  document.addEventListener('open-article', (e) => { location.hash = (e as CustomEvent).detail; });
+  const sync = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && document.querySelector(`template[data-article="${CSS.escape(id)}"]`)) { document.dispatchEvent(new CustomEvent('show-cover', { detail: id })); show(id); }
+    else if (!id && d.open) d.close();
+  };
+  addEventListener('hashchange', sync);
+  d.addEventListener('close', () => { stop?.(); art.replaceChildren(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+  // Links inside an article such as footnotes scroll in place.
+  art.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href^="#"]'); if (a) { e.preventDefault(); art.querySelector(`#${CSS.escape(a.getAttribute('href')!.slice(1))}`)?.scrollIntoView({ block: 'center' }); } });
+  closable(d); sync();
+</script>

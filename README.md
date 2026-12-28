@@ -1,84 +1,76 @@
-# Open-World Combat & Stealth Design Notes
+# pengyue2.github.io
 
-## About Me
+Personal site with two sides: **Side A** (academic, `/`) and **Side B** (games, `/back/`).
+Built with [Astro](https://astro.build). You only edit files in `src/content/` and `public/`; the layout takes care of itself.
 
-I am a PhD researcher trained in analyzing complex dynamic systems,
-with a long-term focus on combat and stealth design in open-world games.
+## Run it
 
-My primary interest lies in how player decision-making,
-enemy awareness, and systemic feedback interact moment to moment —
-especially in situations where stealth degrades into combat
-and players must adapt rather than restart.
+```bash
+npm install
+npm run dev            # live preview at http://localhost:4321
+npm run build          # finished site in dist/
+npm run placeholders   # lists sample content still to replace
+```
 
-Although my academic background is in scientific research,
-my design focus is firmly on building and analyzing
-readable, forgiving, and expressive gameplay systems.
+## Add or change content
 
+| To change | Edit |
+|---|---|
+| Greeting, bio, email, phone, links | `src/content/profile.json` |
+| University magnets (`current` = gold, `past` = silver) | `src/content/affiliations.json`, optional logos in `public/logos/` |
+| Site title, background, search-engine setting | `src/content/site.json` |
+| Music | put the MP3 in `public/audio/`, list it in `src/content/music.json` |
+
+To remove the phone number, delete its line in `profile.json`.
+
+**New paper:** put the PDF in `public/pdfs/`, then copy a file in `src/content/publications/`:
+
+```yaml
 ---
-
-## Design Focus
-
-My analysis centers on the following design areas:
-
-- Open-world combat systems
-- Stealth–combat transitions
-- Enemy awareness and detection states
-- Player feedback and readability
-- Risk–reward loops and player learning curves
-
+title: "Paper title"
+authors: "P. Sun, A. Coauthor"
+venue: "Journal, 123, 45"
+date: 2026-05-01
+pdf: /pdfs/my-paper.pdf
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/..." }
 ---
+```
 
-## Combat & Stealth Design Philosophy
+**New event:** put photos in `public/photos/my-event/`, then copy a file in `src/content/events/`. The first photo is the cover.
 
-In many open-world games, stealth and combat are not separate modes
-but part of a continuous spectrum.
+**New game article:** put images in `src/content/games/images/`, then copy a file in `src/content/games/`. `order` sets its position and `draft: true` hides it.
 
-A key design challenge is ensuring that stealth failure
-does not feel like punishment,
-but instead creates meaningful tactical shifts.
+Files marked `placeholder: true` show a "Sample" tag. Delete that line once the content is real. A mistake such as a missing title stops the build and names the file.
 
-I am particularly interested in:
-- How enemy awareness states are communicated clearly
-- How partial detection sustains tension rather than frustration
-- How systems reward adaptation instead of rote optimization
+## Simulations
 
----
+Put one of these on its own line in a game article:
 
-## From Research to Game Design
+```html
+<div data-sim="live" data-map="maze-01"></div>
+<div data-sim="trace" data-src="/traces/demo.json"></div>
+```
 
-My academic work involves studying systems with multiple states,
-uncertainty, and non-linear transitions.
+- `live` is playable. Maps are text grids in `src/sims/maps/`; guard logic is in `src/sims/engine.ts`.
+- `trace` replays a recording from Python. Edit and run `python tools/stealth_prototype.py`.
 
-This perspective translates naturally to game design problems such as:
-- Enemy state machines and detection logic
-- Stealth–combat phase transitions
-- Balancing systems under noisy and unpredictable player behavior
+## Backgrounds
 
-I approach game analysis with an emphasis on
-systemic robustness rather than ideal play.
+`sim` and `photo` are original renders from `tools/render_galaxy.py`. To use your own photo, straighten and split it, then set `"background": "mygalaxy"` in `site.json`:
 
----
+```bash
+python tools/split_background.py photo.jpg mygalaxy --angle -33 --center 0.5
+```
 
-## Game Design Analyses
+`"reviewTools": false` in `site.json` removes the background test buttons.
 
-Each page below focuses on a different aspect of combat and stealth design:
+## Restyling
 
-- **[Batman: Arkham Series – Stealth and Recovery Design](arkham.md)**  
-  Forgiving stealth systems and player recovery after mistakes.
+Colours and fonts are at the top of `src/styles/global.css`. Every box shares `src/styles/frame.svg` (plus gold and silver versions).
 
-- **[Metal Gear Solid V – Stealth–Combat Integration](mgsv.md)**  
-  Systemic enemy adaptation and long-term player consequence.
+## Going live
 
-- **[Genshin Impact – Open-World Combat Systems](genshin.md)**  
-  Team-based combat, character switching, and live-service constraints.
-
-- **[Varsapura – Speculative Combat Design Notes](varsapura.md)**  
-  A forward-looking analysis based on publicly released gameplay,
-  exploring combat, stealth, and system integration in an urban open world.
-
----
-
-*This site serves as a personal design notebook,
-demonstrating how I analyze combat systems,
-stealth mechanics, and player-facing feedback
-from a game design perspective.*
+1. On GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**. Do this before merging to `main`.
+2. Replace the sample content. The deploy stops while any remains, and the previous site stays up.
+3. Merge to `main`. `.github/workflows/deploy.yml` builds and publishes it.

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Player from '../../components/back/Player.astro';
+import ArticleModal from '../../components/back/ArticleModal.astro';
+import { getGames } from '../../lib/games';
+import { site } from '../../lib/data';
+const games = await getGames();
+---
+<Base title={`${site.backTitle} | ${site.title}`} description={site.backTagline} noindex={!site.indexBackSide} bodyClass="back">
+  <main>
+    <Player games={games} />
+    <p class="home"><a href="/">◀ Back to Side A</a></p>
+  </main>
+  <ArticleModal games={games} />
+</Base>
+<style is:global>
+  .back { background: #071130 url(/backgrounds/stars.png); padding: 0 10px 16px; }
+  .back main { animation: arrive .6s steps(8); }
+  @keyframes arrive { from { opacity: 0; translate: 0 24px; } }
+  .back .home { text-align: center; margin: 0; } .back .home a { color: #dfeaff; font: 18px var(--pixel); display: inline-block; padding: 10px; }
+</style>

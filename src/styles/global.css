@@ -1,0 +1,35 @@
+/* Pixel font for headings and labels. size-adjust evens it up with the body font. */
+@font-face { font-family: 'Jersey Pixel'; src: url('@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2') format('woff2'); size-adjust: 116%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Jersey Pixel'; src: url('@fontsource/jersey-15/files/jersey-15-latin-ext-400-normal.woff2') format('woff2'); size-adjust: 116%; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02AF, U+1E00-1EFF; }
+/* Design tokens: Phase 2 restyling starts here. */
+:root {
+  --ink: #16181d; --paper: #fff; --muted: #565d6b; --link: #1d4fa3; --gold: #a97a12;
+  --pixel: 'Jersey Pixel', ui-monospace, monospace;
+  --body: 'IBM Plex Sans', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; font-synthesis-weight: none; }
+html { background: #000; }
+body { margin: 0; color: var(--ink); font: 17px/1.6 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--pixel); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+a { color: var(--link); }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffb000; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The one frame every box uses. Swap the SVGs to restyle them all. */
+.frame { border: 16px solid transparent; border-image: url(./frame.svg) 16 fill; }
+.frame.gold { border-image-source: url(./frame-gold.svg); }
+.frame.silver { border-image-source: url(./frame-silver.svg); }
+
+.sample { font: 500 13px/1 var(--pixel); color: #7a4b00; background: #ffe9b8; padding: 4px 6px; white-space: nowrap; }
+
+/* Full-screen overlays: lightbox, PDF viewer, article reader */
+dialog.overlay { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent; color: var(--ink); overflow: hidden; }
+dialog.overlay::backdrop { background: rgb(3 5 12 / .84); }
+html:has(dialog[open]) { overflow: hidden; }
+.pbtn { min-width: 44px; min-height: 44px; padding: 0 12px; border: 3px solid var(--ink); background: #fff; font: 600 18px/1 var(--pixel); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); box-shadow: 3px 3px 0 #5b6f95; }
+.pbtn:hover { background: #e9eefb; }
+.pbtn:active { transform: translate(3px, 3px); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,21 +1,24 @@
-# 🎮 Genshin Impact
+---
+title: "Genshin Impact"
+subtitle: "Depth from elemental reactions"
+cover: ./images/gi_element.jpeg
+order: 5
+---
 
 ## Design Focus
 
 Large-scale open-world combat designed for a character-collection (gacha) game.
 
----
 
 ## Core Mechanics
 
 Genshin Impact centers its combat system around four-character team switching and elemental reactions.
 Players are encouraged to rotate characters frequently, triggering elemental interactions that define both damage output and crowd control.
 
-<img src="images/gi_element.jpeg" width="600">
+![Summary of element reactions at version 4.2](./images/gi_element.jpeg)
 
 *Summary of element reactions at version 4.2* ([Image source](https://www.bilibili.com/video/BV1QN4y1B76W))
 
----
 
 ## Design Strengths
 
@@ -24,7 +27,6 @@ Elemental reactions provide a clear risk–reward structure: optimal performance
 
 This design is particularly effective for a live-service gacha game, where frequent character updates must integrate smoothly into an existing system.
 
----
 
 ## Design Insights
 

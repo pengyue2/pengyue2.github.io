@@ -1,0 +1,6 @@
+---
+// The site's one box template. Used by the intro and by every card.
+interface Props { as?: any; variant?: 'default' | 'gold' | 'silver'; class?: string; [k: string]: any }
+const { as: Tag = 'div', variant = 'default', class: cls, ...rest } = Astro.props;
+---
+<Tag class:list={['frame', variant !== 'default' && variant, cls]} {...rest}><slot /></Tag>

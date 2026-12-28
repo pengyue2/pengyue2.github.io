@@ -1,0 +1,29 @@
+---
+// A plain page per article, for sharing and for the old mgsv.html-style links.
+import Base from '../../layouts/Base.astro';
+import '../../styles/article.css';
+import { render } from 'astro:content';
+import { getGames } from '../../lib/games';
+import { site } from '../../lib/data';
+export const getStaticPaths = async () => (await getGames()).map((g) => ({ params: { slug: g.id }, props: { g } }));
+const { g } = Astro.props;
+const { Content } = await render(g);
+---
+<Base title={`${g.data.title} | ${site.title}`} description={g.data.subtitle} noindex={!site.indexBackSide} bodyClass="solo">
+  <main class="frame">
+    <a href="/back/">◀ All articles</a>
+    <article class="article">
+      <h1>{g.data.title}</h1>
+      <p class="sub">{g.data.subtitle} {g.data.placeholder && <span class="sample">Sample</span>}</p>
+      <Content />
+    </article>
+  </main>
+</Base>
+<style is:global>
+  .solo { background: #071130 url(/backgrounds/stars.png); padding: clamp(8px, 4vh, 40px) 8px; }
+  .solo main { max-width: 980px; margin: 0 auto; padding: 8px clamp(4px, 3vw, 40px) 40px; }
+</style>
+<script>
+  import { mountSims } from '../../sims/mount';
+  mountSims(document);
+</script>

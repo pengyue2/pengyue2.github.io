@@ -1,0 +1,46 @@
+---
+import DialogBox from '../shared/DialogBox.astro';
+import Magnet from './Magnet.astro';
+import { affiliations, profile } from '../../lib/data';
+// Current places fill the top row(s), past ones follow below, alternating left and right.
+const cur = affiliations.filter((a) => a.status === 'current');
+const past = affiliations.filter((a) => a.status === 'past');
+const slots = [...cur, ...(cur.length % 2 ? [null] : []), ...past];
+const sides = [0, 1].map((s) => slots.filter((_, i) => i % 2 === s));
+const tilts = [-3, 2, 2.5, -2, -1.5, 3];
+const tiltOf = (a: any) => tilts[affiliations.indexOf(a) % tilts.length];
+---
+<header class="hero">
+  {sides.map((side, i) => (
+    <ul class={`side s${i}`} aria-label={i ? 'More affiliations' : 'Affiliations'}>
+      {side.map((a) => a ? <li><Magnet item={a} tilt={tiltOf(a)} /></li> : <li class="gap" aria-hidden="true"></li>)}
+    </ul>
+  ))}
+  <DialogBox class="intro">
+    <h1>{profile.greeting}</h1>
+    {profile.bio.map((p) => <p>{p}</p>)}
+    <dl>{profile.contact.map((c) => <div><dt>{c.label}</dt><dd><a href={c.url}>{c.text}</a></dd></div>)}</dl>
+    <nav aria-label="Profiles">{profile.links.map((l) => <a class="pbtn" href={l.url} target="_blank" rel="noopener me">{l.label}</a>)}</nav>
+    <span class="more" aria-hidden="true"></span>
+  </DialogBox>
+</header>
+<style>
+  .hero { display: grid; grid-template: 'l box r' / 168px minmax(0, 1fr) 168px; align-items: start; max-width: 1180px; margin: 0 auto; }
+  .side { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; z-index: 1; }
+  .s0 { grid-area: l; margin-right: -18px; } .s1 { grid-area: r; margin-left: -18px; }
+  .gap { height: 150px; }
+  .hero :global(.intro) { grid-area: box; padding: clamp(8px, 2.4vw, 28px) clamp(8px, 3vw, 40px); position: relative; min-height: 340px; }
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 14px; }
+  p { margin: 0 0 10px; max-width: 64ch; }
+  dl { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 16px 0; }
+  dl div { display: flex; gap: 8px; } dt { font-family: var(--pixel); } dd { margin: 0; overflow-wrap: anywhere; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; padding-right: 28px; }
+  .more { position: absolute; right: 12px; bottom: 8px; width: 16px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 20%, 87.5% 20%, 87.5% 40%, 75% 40%, 75% 60%, 62.5% 60%, 62.5% 100%, 37.5% 100%, 37.5% 60%, 25% 60%, 25% 40%, 12.5% 40%, 12.5% 20%, 0 20%); animation: bob 1.2s steps(2) infinite; }
+  @keyframes bob { 50% { translate: 0 4px; } }
+  @media (max-width: 920px) {
+    .hero { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .side { display: contents; } .side li { width: 158px; } .gap { display: none; }
+    .hero :global(.intro) { order: 2; width: 100%; }
+  }
+  @media (max-width: 400px) { .side li { width: calc(50% - 7px); } }
+</style>

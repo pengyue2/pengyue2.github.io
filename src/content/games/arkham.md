@@ -1,10 +1,14 @@
-# 🦇 Batman: Arkham Series
+---
+title: "Batman: Arkham Series"
+subtitle: "Forgiving stealth and recovery"
+cover: ./images/bak_stealth_xray.jpeg
+order: 2
+---
 
 ## Design Focus
 
 Stealth-driven level design with flexible transitions between stealth and combat.
 
----
 
 ## Core Mechanics
 
@@ -12,7 +16,7 @@ The Arkham series emphasizes predator-style stealth gameplay, supported by highl
 Environments include vantage points, ground-level cover, tunnels, and multi-layered spaces,
 each paired with distinct stealth actions and takedowns.
 
-<img src="images/bak_map.jpeg" width="600">
+![Vantage points, ceiling access, sewer gates, and destructible items are all highlighted in Detective Mode](./images/bak_map.jpeg)
 
 *Vantage points, ceiling access, sewer gates, and destructible items are all highlighted in Detective Mode* ([Image source](https://www.batman-arkham.com))
 
@@ -22,7 +26,7 @@ and instead rewards situational awareness and environmental reading.
 Detective Mode, combined with a wide variety of gadgets, lowers the execution barrier
 while encouraging players to experiment with different stealth approaches.
 
-<img src="images/bak_tools.jpeg" width="600">
+![Bat gadget selection interface in-game](./images/bak_tools.jpeg)
 
 *Bat gadget selection interface in-game*
 ([Image source](https://www.batman-arkham.com))
@@ -30,7 +34,6 @@ while encouraging players to experiment with different stealth approaches.
 By reducing information uncertainty, the game shifts difficulty away from memorization
 and toward tactical decision-making.
 
----
 
 ## Design Strengths
 
@@ -46,7 +49,7 @@ Instead, the game provides transitional mechanics that preserve player agency.
 When detected, players are prompted to make quick decisions — such as using slow-motion aiming,
 deploying smoke grenades, engaging briefly, or grappling away — allowing recovery rather than immediate failure.
 
-<img src="images/bak_timing.jpeg" width="600">
+![Player detected during a stealth takedown](./images/bak_timing.jpeg)
 
 *Player detected during a stealth takedown*
 ([Image source](https://www.batman-arkham.com))
@@ -60,14 +63,13 @@ preventing detection from feeling like a hard penalty.
 Enemy AI dynamically adapts to player tactics, gradually countering frequently used gadgets or approaches.
 Enemies also react strongly to player presence, reinforcing fear as a readable and emotionally satisfying feedback system.
 
-<img src="images/bak_sentry_gun.jpeg" width="600">
+![Enemies using a sentry gun to restrict player movement](./images/bak_sentry_gun.jpeg)
 
 *Enemies using a sentry gun to restrict player movement*
 ([Image source](https://www.batman-arkham.com))
 
 This combination discourages repetitive strategies while reinforcing the fantasy of controlling the battlefield.
 
----
 
 ## Design Insights
 

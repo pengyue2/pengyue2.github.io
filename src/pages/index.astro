@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Background from '../components/front/Background.astro';
+import Hero from '../components/front/Hero.astro';
+import CardGrid from '../components/front/CardGrid.astro';
+import D20 from '../components/front/D20.astro';
+import Lightbox from '../components/shared/Lightbox.astro';
+import PdfViewer from '../components/shared/PdfViewer.astro';
+import { site } from '../lib/data';
+---
+<Base title={site.title} description={site.description} bodyClass="front">
+  <Background />
+  <main><Hero /><CardGrid /></main>
+  <footer><p>To be continued...</p></footer>
+  <D20 />
+  <Lightbox />
+  <PdfViewer />
+</Base>
+<style is:global>
+  .front { position: relative; padding: clamp(70px, 11vw, 150px) clamp(12px, 3vw, 32px) 0; min-height: 100vh; }
+  .front footer { padding: 70px 0 clamp(170px, 20vw, 280px); text-align: center; }
+  .front footer p { margin: 0; font: 600 clamp(32px, 5vw, 52px)/1.2 var(--pixel); color: #000; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 2px 2px #fff, -2px -2px #fff, 2px -2px #fff, -2px 2px #fff; }
+</style>
